@@ -45,6 +45,18 @@ public class GraphContainerTest {
 		);
 	}
 
+	@Test
+	void testNoPathBetweenExistingNodes() {
+		assertThrows(IllegalArgumentException.class, () -> graphContainer.shortestPathBetween("A", "E"));
+		assertThrows(IllegalArgumentException.class, () -> graphContainer.pathWeightBetween("A", "E"));
+	}
+
+	@Test
+	void testWeightWithUnknownNode() {
+		assertThrows(IllegalArgumentException.class, () -> graphContainer.pathWeightBetween("A", "Z"));
+		assertThrows(IllegalArgumentException.class, () -> graphContainer.pathWeightBetween("Z", "A"));
+	}
+
 	private GraphLoader mockGraphLoader() throws IOException {
 		GraphLoader graphLoader = mock(GraphLoader.class);
 		when(graphLoader.load()).thenReturn(new GraphContainer(mockGraph()));
@@ -58,6 +70,7 @@ public class GraphContainerTest {
 		graph.addVertex("B");
 		graph.addVertex("C");
 		graph.addVertex("D");
+		graph.addVertex("E"); // Not connected to the others
 
 		graph.addEdge("A", "B");
 		graph.addEdge("A", "D");
